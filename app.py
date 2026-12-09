@@ -1,9 +1,21 @@
-"""Flask HTTP endpoint: GET /jobs?city=Pune&q=analyst&fresher_only=true"""
-from flask import Flask, jsonify, request
+"""Flask app: GET / serves index.html, GET /jobs?city=Pune&q=analyst&fresher_only=true"""
+import os
+
+from flask import Flask, jsonify, request, send_from_directory
 from jobfeed.feed import load, search
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 app = Flask(__name__)
 _jobs = load()
+
+@app.route("/")
+def index():
+    return send_from_directory(BASE_DIR, "index.html")
+
+@app.route("/data/jobs.json")
+def jobs_data():
+    return send_from_directory(os.path.join(BASE_DIR, "data"), "jobs.json")
 
 @app.route("/jobs")
 def jobs():
